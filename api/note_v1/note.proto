@@ -7,7 +7,7 @@ import "google/protobuf/empty.proto";
 import "google/protobuf/wrappers.proto";
 import "google/api/annotations.proto";
 
-option go_package = "github.com/olezhek28/go-grpc-gateway-example/pkg/note_v1;note_v1";
+option go_package = "github.com/Frokker/microservice-chat/pkg/note_v1;note_v1";
 
 service NoteV1 {
   rpc Create(CreateRequest) returns (CreateResponse){

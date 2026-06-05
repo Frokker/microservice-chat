@@ -240,6 +240,6 @@ microservice-chat/
 ### Замечание про module path
 
 Текущий `go.mod` объявляет модуль
-`github.com/olezhek28/go-grpc-gateway-example`. При переходе к чату его стоит
+`github.com/Frokker/microservice-chat`. При переходе к чату его стоит
 переименовать (например, в `github.com/<owner>/microservice-chat`) и обновить
 `go_package` во всех proto-файлах и импорты в коде.

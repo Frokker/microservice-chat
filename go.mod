@@ -1,4 +1,4 @@
-module github.com/olezhek28/go-grpc-gateway-example
+module github.com/Frokker/microservice-chat
 
 go 1.20
 

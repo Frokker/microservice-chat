@@ -38,7 +38,7 @@ linters-settings:
     simplify: true
   goimports:
     # Группирует импорты текущего модуля отдельно.
-    local-prefixes: github.com/olezhek28/microservice-chat
+    local-prefixes: github.com/Frokker/microservice-chat
   errcheck:
     check-type-assertions: true
     check-blank: true

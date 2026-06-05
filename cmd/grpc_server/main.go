@@ -14,7 +14,7 @@ import (
 	"google.golang.org/grpc/reflection"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	desc "github.com/olezhek28/go-grpc-gateway-example/pkg/note_v1"
+	desc "github.com/Frokker/microservice-chat/pkg/note_v1"
 )
 
 const (

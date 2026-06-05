@@ -5,8 +5,8 @@
 
 ## Краткий итог
 
-Репозиторий сейчас — это **учебный шаблон сервиса `note`** (пример из курса olezhek28
-по grpc-gateway). Архитектуры чата (Auth / Chat / Client) в коде **нет**. Из бизнес-
+Репозиторий сейчас — это **учебный шаблон сервиса `note`** (пример на базе
+grpc-gateway). Архитектуры чата (Auth / Chat / Client) в коде **нет**. Из бизнес-
 логики реализован только один метод — `Get`, и тот возвращает случайные моки.
 
 ## Что есть в репозитории
@@ -18,7 +18,7 @@ microservice-chat/
 ├── .gitignore
 ├── README.md                     # содержит одно слово: "Microservices"
 ├── Makefile                      # install-deps, generate, generate-note-api, vendor-proto
-├── go.mod                        # module github.com/olezhek28/go-grpc-gateway-example, Go 1.20
+├── go.mod                        # module github.com/Frokker/microservice-chat, Go 1.20
 ├── go.sum
 ├── api/
 │   └── note_v1/
@@ -107,7 +107,7 @@ microservice-chat/
 | Клиент | Демо-скрипт (один `Get`) | CLI с командами + Cron + interceptor |
 | Хранилище | Моки (gofakeit) | Реальное хранилище (PostgreSQL и т.п.) |
 | Транспорт | gRPC + REST gateway | gRPC (gateway для чата опционален) |
-| module path | `olezhek28/go-grpc-gateway-example` | переименовать в проектный |
+| module path | `github.com/Frokker/microservice-chat` (переименован) | — |
 
 ## Roadmap: от шаблона к чату
 
