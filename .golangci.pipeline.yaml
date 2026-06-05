@@ -1,0 +1,76 @@
+# Конфигурация golangci-lint для CI-пайплайна.
+# Запуск: golangci-lint run ./... --config .golangci.pipeline.yaml
+# Документация: https://golangci-lint.run/usage/configuration/
+
+run:
+  # Таймаут на весь прогон линтеров.
+  timeout: 5m
+  # Не падать, если в каталоге нет .go файлов.
+  allow-parallel-runners: true
+  # Сгенерированный protobuf-код в pkg/ не линтуем.
+  skip-dirs:
+    - pkg
+    - bin
+    - vendor.protogen
+  skip-files:
+    - ".*\\.pb\\.go$"
+    - ".*\\.pb\\.gw\\.go$"
+    - ".*_grpc\\.pb\\.go$"
+
+output:
+  format: colored-line-number
+  print-issued-lines: true
+  print-linter-name: true
+
+linters-settings:
+  govet:
+    check-shadowing: true
+  gocyclo:
+    min-complexity: 15
+  goconst:
+    min-len: 2
+    min-occurrences: 2
+  misspell:
+    locale: US
+  lll:
+    line-length: 140
+  gofmt:
+    simplify: true
+  goimports:
+    # Группирует импорты текущего модуля отдельно.
+    local-prefixes: github.com/olezhek28/microservice-chat
+  errcheck:
+    check-type-assertions: true
+    check-blank: true
+
+linters:
+  disable-all: true
+  enable:
+    - errcheck      # непроверенные ошибки
+    - gosimple      # упрощение кода
+    - govet         # подозрительные конструкции
+    - ineffassign   # неиспользуемые присваивания
+    - staticcheck   # статический анализ
+    - unused        # неиспользуемый код
+    - gofmt         # форматирование
+    - goimports     # порядок импортов
+    - gocyclo       # цикломатическая сложность
+    - goconst       # повторяющиеся строковые литералы
+    - misspell      # опечатки в комментариях/строках
+    - unconvert     # лишние преобразования типов
+    - bodyclose     # незакрытые http.Response.Body
+    - nilerr        # return nil при ненулевой ошибке
+    - prealloc      # слайсы, которые можно предвыделить
+    - lll           # длинные строки
+
+issues:
+  # Выводить все найденные проблемы, без лимитов по умолчанию.
+  max-issues-per-linter: 0
+  max-same-issues: 0
+  exclude-rules:
+    # В тестах допускаем менее строгие правила.
+    - path: _test\.go
+      linters:
+        - gocyclo
+        - errcheck
+        - lll
